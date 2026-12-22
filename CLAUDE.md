@@ -90,7 +90,8 @@ npm run typecheck      # tsc --noEmit
 npm test               # Vitest: test domain (không cần DB)
 npm run test:db        # chạy migration + test RLS trên một database PostgreSQL tạm
                        #   cần psql + quyền superuser (biến PGHOST/PGUSER/PGPASSWORD)
-# chạy dev (Next.js): chưa có — sẽ thêm khi dựng khung ứng dụng
+npm run dev            # chạy cục bộ (cần .env.local, xem docs/SETUP.md)
+npm run build          # build production (không cần biến môi trường để build)
 ```
 
 ## Thuật ngữ
