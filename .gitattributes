@@ -1,0 +1,5 @@
+# Thống nhất kết thúc dòng (tránh cảnh báo LF/CRLF trên Windows và lỗi script .sh trên Linux/CI)
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.ico binary

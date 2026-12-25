@@ -149,4 +149,14 @@ do $$ begin
 end $$;
 reset role;
 
+-- ================= Quyền bảng tường minh (GRANT) =================
+do $$ begin
+  assert has_table_privilege('authenticated', 'public.profiles', 'select'), 'authenticated phải có SELECT profiles';
+  assert has_table_privilege('authenticated', 'public.rooms', 'update'), 'authenticated phải có UPDATE rooms';
+  assert not has_table_privilege('authenticated', 'public.audit_logs', 'delete'), 'authenticated không được DELETE audit_logs';
+  assert not has_table_privilege('authenticated', 'public.audit_logs', 'insert'), 'authenticated không được INSERT audit_logs';
+  assert not has_table_privilege('anon', 'public.rooms', 'select'), 'anon không được SELECT rooms';
+  assert has_table_privilege('service_role', 'public.profiles', 'select'), 'service_role phải có SELECT profiles';
+end $$;
+
 \echo 'foundation.test.sql: OK'

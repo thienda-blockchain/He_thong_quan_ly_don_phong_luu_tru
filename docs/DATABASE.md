@@ -138,7 +138,9 @@ Job sinh bằng `INSERT … ON CONFLICT DO NOTHING/UPDATE` — an toàn khi sync
 ### 5.2 Đối soát booking Airbnb khi UID đổi
 Khi gặp UID lạ: trước tiên so khớp với booking Airbnb hiện có cùng phòng và ngày trùng/gần trùng chưa có trong feed; nếu khớp thì **cập nhật** `external_uid`/ngày thay vì tạo mới + hủy cũ (giảm job bị hủy-tạo-lại). Không khớp mới tạo booking mới.
 
-### 5.3 Phân quyền dữ liệu (RLS)
+### 5.3 Phân quyền dữ liệu (GRANT + RLS)
+*Hai lớp:* GRANT tường minh mở quyền truy cập bảng cho `authenticated`/`service_role` (Supabase không còn tự cấp cho bảng mới; `anon` không có quyền nào), RLS giới hạn từng dòng theo vai trò.
+
 | Bảng | admin | receptionist | cleaner |
 |---|---|---|---|
 | bookings, room_blocks | CRUD | CRUD | không |

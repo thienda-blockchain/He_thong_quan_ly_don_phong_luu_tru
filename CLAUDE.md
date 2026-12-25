@@ -41,6 +41,7 @@ Chính xác nghiệp vụ > ổn định > khả năng mở rộng > tốc độ
 - Mọi dữ liệu vào (form, action, iCal) validate bằng Zod.
 - RLS bật mọi bảng, mặc định từ chối. Bảng/chính sách mới phải kèm test RLS.
 - Migration: file SQL trong `supabase/migrations`, chỉ tiến (forward-only), không sửa migration đã áp dụng.
+- **Mỗi bảng/hàm mới phải kèm GRANT tường minh** trong chính migration tạo ra nó (Supabase không còn tự cấp quyền cho bảng mới trong `public`; thiếu GRANT ⇒ lỗi `permission denied`, mã 42501). RLS quyết định ai thấy dòng nào, GRANT chỉ mở quyền truy cập bảng.
 
 ## Bảo mật
 

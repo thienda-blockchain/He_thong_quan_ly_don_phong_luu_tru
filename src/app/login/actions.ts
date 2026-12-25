@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { loginSchema } from "../../domain/auth/schemas";
+import { signInErrorMessage } from "../../domain/auth/signin-errors";
 import { createClient } from "../../lib/supabase/server";
 
 export type LoginState = { error?: string };
@@ -15,7 +16,10 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  // Thông báo chung, không tiết lộ email có tồn tại hay không.
-  if (error) return { error: "Email hoặc mật khẩu không đúng." };
+  if (error) {
+    // Ghi mã lỗi thật vào log máy chủ (không ghi email/mật khẩu).
+    console.error("[login] đăng nhập thất bại:", { code: error.code, status: error.status, name: error.name });
+    return { error: signInErrorMessage(error, process.env.NODE_ENV !== "production") };
+  }
   redirect("/");
 }

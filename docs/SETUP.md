@@ -10,13 +10,33 @@ Trong project `housekeeping`: nút **Connect** hoặc **Project Settings → API
 - Khóa bí mật (service_role / secret) → `SUPABASE_SERVICE_ROLE_KEY` — **chỉ ở máy/server, không chia sẻ, không commit**.
 
 ## 3. Chạy
+Mở terminal **trong thư mục chứa file `package.json`** của dự án.
+
+Kiểm tra đúng phiên bản: lệnh `npm run` phải liệt kê các script `dev`, `build`, `start`, `typecheck`, `test`. Nếu không thấy `dev`, bạn đang dùng bản cũ: giải nén lại gói zip mới nhất và chọn **Replace all / Thay thế tất cả** các file, rồi xóa thư mục `node_modules` và chạy lại `npm ci`.
+
 ```
 npm ci
-cp .env.example .env.local     # Windows PowerShell: Copy-Item .env.example .env.local
-# mở .env.local, điền 3 giá trị ở trên
+```
+
+Tạo file `.env.local` (mỗi lần chỉ chạy MỘT trong hai lệnh, tùy terminal bạn dùng):
+
+```
+copy .env.example .env.local
+```
+(Command Prompt / cmd)
+
+```
+Copy-Item .env.example .env.local
+```
+(PowerShell)
+
+**Chỉ điền khóa vào `.env.local`, tuyệt đối không điền vào `.env.example`.** File `.env.example` được commit lên GitHub; GitHub sẽ chặn push nếu phát hiện khóa bí mật trong đó. Mở `.env.local` bằng Notepad, điền 3 giá trị ở mục 2 (không để dấu cách hay dấu ngoặc kép), lưu lại, rồi chạy:
+
+```
 npm run dev
 ```
-Mở http://localhost:3000, đăng nhập bằng tài khoản admin đã tạo.
+
+Mở http://localhost:3000 và đăng nhập bằng tài khoản admin đã tạo.
 
 ## 4. Kiểm tra nhanh
 1. Đăng nhập admin ⇒ vào `/dashboard`.
