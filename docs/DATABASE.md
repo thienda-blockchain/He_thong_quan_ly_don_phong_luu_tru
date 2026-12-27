@@ -153,7 +153,10 @@ Khi gặp UID lạ: trước tiên so khớp với booking Airbnb hiện có cù
 | audit_logs, app_settings | đọc/ghi | đọc (settings) | không |
 Cleaner đổi trạng thái **chỉ qua RPC** (`accept_job`, `reject_job`, `start_job`, `complete_job`) kiểm tra "job này đang giao cho tôi và đang ở trạng thái hợp lệ". Service-role key chỉ dùng ở server.
 
-### 5.4 Hàm/RPC dự kiến
+### 5.4 Hàm/RPC booking (đã triển khai, GĐ2)
+Ghi booking **chỉ qua hàm** (SECURITY DEFINER, kiểm tra vai trò, khóa theo phòng, kiểm tra phiên bản); client chỉ có quyền SELECT trên `bookings`. Hàm: `create_booking`, `update_booking`, `cancel_booking`, `mark_booking_checked_in`, `mark_booking_checked_out`, `set_late_checkout`, `booking_conflicts`. Mã lỗi: `HK403` không có quyền · `HK404` không tìm thấy · `HK409` trùng lịch · `HK412` sai phiên bản (sửa đồng thời) · `HK422` dữ liệu/trạng thái không hợp lệ. Chỉ Quản trị viên ghi đè được trùng lịch và phải kèm lý do (lưu ở `conflict_override_reason`). Booking Airbnb không sửa tay phòng/ngày (do đồng bộ quản lý).
+
+### 5.4b Hàm/RPC dự kiến (các giai đoạn sau)
 `upsert_bookings_from_feed(feed_id, events)` · `generate_cleaning_jobs(from, to)` (idempotent) · `approve_plan_and_send(plan_id)` · `transition_job(job_id, action, expected_version, idempotency_key)` · `accept_job` / `reject_job` / `start_job` / `complete_job` · `mark_room_clean(room_id, note)` · `forecast_load(from, to)`.
 
 ### 5.5 Sao lưu & khôi phục

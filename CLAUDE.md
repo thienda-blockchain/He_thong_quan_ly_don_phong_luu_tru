@@ -31,6 +31,7 @@ Chính xác nghiệp vụ > ổn định > khả năng mở rộng > tốc độ
 10. Không dữ liệu giả ở production; chỉ seed tòa/phòng thật.
 11. Job CHECKOUT có `earliest_start_at` (khách chưa trả phòng ⇒ từ 11:00; đã trả ⇒ từ giờ thực, không sớm hơn 10:30); job có check-in cùng ngày phải xong trước 14:00.
 12. Casual không có tài khoản; job do casual làm không đi qua push/assignment, quản lý xác nhận thay mặt (có audit, gắn nhãn).
+13. Booking chỉ được ghi qua các hàm RPC (`create_booking`, `update_booking`, `cancel_booking`, …), không `INSERT/UPDATE` trực tiếp; trùng lịch dùng khoảng nửa mở và chỉ Admin được ghi đè (kèm lý do). Mã lỗi `HK4xx` được ánh xạ sang tiếng Việt ở `src/domain/booking-errors.ts`.
 
 ## Quy ước kỹ thuật
 

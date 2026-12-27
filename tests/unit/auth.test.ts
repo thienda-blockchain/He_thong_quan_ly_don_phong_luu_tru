@@ -8,6 +8,11 @@ describe("phân quyền theo đường dẫn", () => {
     expect(canAccessPath("admin", "/users")).toBe(true);
     expect(canAccessPath("admin", "/today")).toBe(false);
   });
+  it("admin và lễ tân vào bookings, cleaner thì không", () => {
+    expect(canAccessPath("admin", "/bookings")).toBe(true);
+    expect(canAccessPath("receptionist", "/bookings/new")).toBe(true);
+    expect(canAccessPath("cleaner", "/bookings")).toBe(false);
+  });
   it("lễ tân vào dashboard nhưng không vào users", () => {
     expect(canAccessPath("receptionist", "/dashboard")).toBe(true);
     expect(canAccessPath("receptionist", "/users")).toBe(false);

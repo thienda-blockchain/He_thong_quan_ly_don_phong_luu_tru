@@ -4,6 +4,7 @@ export const ROLES: readonly Role[] = ["admin", "receptionist", "cleaner"];
 /** Phân quyền theo đoạn đường dẫn đầu tiên. Đường dẫn không có trong bảng ⇒ từ chối. */
 export const ROUTE_ROLES: Readonly<Record<string, readonly Role[]>> = {
   "/dashboard": ["admin", "receptionist"],
+  "/bookings": ["admin", "receptionist"],
   "/users": ["admin"],
   "/today": ["cleaner"],
 };

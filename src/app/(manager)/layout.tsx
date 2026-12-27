@@ -9,6 +9,7 @@ export default async function ManagerLayout({ children }: { children: React.Reac
   const me = await requireAccess("/dashboard");
   const links = [
     { href: "/dashboard", label: "Dashboard" },
+    { href: "/bookings", label: "Booking" },
     { href: "/users", label: "Người dùng" },
   ].filter((l) => canAccessPath(me.role, l.href));
 

@@ -37,3 +37,37 @@ export function isVacantGapLongEnough(
 ): boolean {
   return vacantNights(prevCheckOut, nextCheckIn) >= thresholdNights;
 }
+
+export interface OverlapCandidate {
+  id: string;
+  roomId: string;
+  checkIn: DateString;
+  checkOut: DateString;
+  /** true nếu booking còn giữ phòng (xem holdsRoom). */
+  holdsRoom: boolean;
+}
+
+/** Tập id các booking đang chồng ngày với booking khác CÙNG PHÒNG (để cảnh báo trên giao diện). */
+export function findConflictingIds(bookings: readonly OverlapCandidate[]): Set<string> {
+  const byRoom = new Map<string, OverlapCandidate[]>();
+  for (const b of bookings) {
+    if (!b.holdsRoom) continue;
+    const list = byRoom.get(b.roomId) ?? [];
+    list.push(b);
+    byRoom.set(b.roomId, list);
+  }
+  const result = new Set<string>();
+  for (const list of byRoom.values()) {
+    list.sort((a, b) => (a.checkIn < b.checkIn ? -1 : a.checkIn > b.checkIn ? 1 : 0));
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const a = list[i]!;
+        const b = list[j]!;
+        if (b.checkIn >= a.checkOut) break; // đã sắp theo check-in: các booking sau không thể chồng với a
+        result.add(a.id);
+        result.add(b.id);
+      }
+    }
+  }
+  return result;
+}

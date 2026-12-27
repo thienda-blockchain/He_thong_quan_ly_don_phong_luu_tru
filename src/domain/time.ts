@@ -60,3 +60,24 @@ export function diffDays(a: DateString, b: DateString): number {
   };
   return Math.round((ms(b) - ms(a)) / 86_400_000);
 }
+
+const WEEKDAYS_VI = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"] as const;
+
+/** "2026-12-25" → "25/12/2026" */
+export function formatDateVi(date: DateString): string {
+  assertDate(date);
+  const [y, m, d] = date.split("-") as [string, string, string];
+  return `${d}/${m}/${y}`;
+}
+
+/** Thứ viết tắt tiếng Việt: CN, T2 … T7. */
+export function weekdayShortVi(date: DateString): string {
+  assertDate(date);
+  const [y, m, d] = date.split("-").map(Number) as [number, number, number];
+  return WEEKDAYS_VI[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]!;
+}
+
+/** Danh sách `days` ngày liên tiếp bắt đầu từ `from`. */
+export function dateRange(from: DateString, days: number): DateString[] {
+  return Array.from({ length: days }, (_, i) => addDays(from, i));
+}

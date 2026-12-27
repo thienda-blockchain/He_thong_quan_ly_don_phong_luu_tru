@@ -19,11 +19,13 @@ Duyệt bộ tài liệu, trả lời Q1–Q6 (chặn thiết kế) và các câ
 Repo, CI, hai môi trường Supabase (staging/production), Auth, vai trò, RLS nền, bảng `buildings/rooms/profiles/staff/app_settings/audit_logs`, seed **tòa/phòng thật** (không dữ liệu giả), khung ứng dụng + PWA shell, test RLS tự động.
 **Hoàn thành khi:** đăng nhập 3 vai trò; cleaner không đọc được dữ liệu ngoài phạm vi (test chứng minh); migration chạy sạch từ đầu.
 
-**Tiến độ (2026-12-12):** ✅ migration + test RLS, đã chạy trên Supabase `housekeeping` · ✅ khung Next.js, đăng nhập, phân luồng theo vai trò, màn hình Người dùng (đã build, kiểm thử chuyển hướng/header; **chưa kiểm thử đăng nhập thật với Supabase**) · ⏳ cần: tạo admin đầu tiên, chạy thử cục bộ, deploy Vercel.
+**Tiến độ GĐ1 (2026-12-12 → 25):** ✅ migration + test RLS, đã chạy trên Supabase `housekeeping` · ✅ khung Next.js, đăng nhập, phân luồng theo vai trò, màn hình Người dùng (đã build, kiểm thử chuyển hướng/header; **chưa kiểm thử đăng nhập thật với Supabase**) · ⏳ cần: tạo admin đầu tiên, chạy thử cục bộ, deploy Vercel.
 
 ### Giai đoạn 2 — Booking (M)
 CRUD booking nhập tay, phát hiện trùng nửa mở, hủy có lý do, timeline theo phòng, audit.
 **Hoàn thành khi:** bộ test trùng lịch (kể cả same-day turnover) xanh; nhập trùng bị chặn, Admin override có audit.
+
+**Tiến độ GĐ2 (2026-12-26):** ✅ migration `bookings` + các hàm (tạo/sửa/hủy/nhận phòng/trả phòng/trả muộn) có test DB, đã kiểm chứng bằng 5 lần cố ý làm hỏng · ✅ giao diện: danh sách + lọc, thêm, chi tiết + thao tác, lịch theo phòng 14 ngày (đã build và kiểm thử chuyển hướng; **chưa thử với Supabase thật**) · ⏳ cần: áp dụng migration lên Supabase, thử tay các màn hình.
 
 ### Giai đoạn 3 — Đồng bộ Airbnb (M)
 Feed theo phòng (URL trong Vault), parser, phân loại Reserved/Not available, upsert + đối soát UID, `missing_since`, trạng thái feed, cảnh báo lỗi, nút Sync ngay; nhắc lễ tân chặn lịch Airbnb khi nhập booking direct (chưa xuất iCal ngược; xem xét ở giai đoạn sau).
