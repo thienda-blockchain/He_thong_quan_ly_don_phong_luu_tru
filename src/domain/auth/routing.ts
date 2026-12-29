@@ -5,6 +5,7 @@ export const ROLES: readonly Role[] = ["admin", "receptionist", "cleaner"];
 export const ROUTE_ROLES: Readonly<Record<string, readonly Role[]>> = {
   "/dashboard": ["admin", "receptionist"],
   "/bookings": ["admin", "receptionist"],
+  "/feeds": ["admin"],
   "/users": ["admin"],
   "/today": ["cleaner"],
 };

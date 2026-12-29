@@ -5,7 +5,7 @@ import { holdsRoom } from "../../../../domain/booking-labels";
 import { groupRoomsByBuilding } from "../../../../domain/rooms";
 import { addDays, assertDate, dateRange, toBusinessDate, weekdayShortVi } from "../../../../domain/time";
 import { requireAccess } from "../../../../server/auth/session";
-import { listBookings, listRooms, type BookingRow } from "../../../../server/bookings/queries";
+import { listBlocks, listBookings, listRooms, type BookingRow } from "../../../../server/bookings/queries";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const DAYS = 14;
@@ -36,7 +36,7 @@ export default async function TimelinePage({ searchParams }: { searchParams: SP 
   const days = dateRange(from, DAYS);
   const last = days[days.length - 1]!;
 
-  const [rooms, bookings] = await Promise.all([listRooms(), listBookings({ from, to: last })]);
+  const [rooms, bookings, blocks] = await Promise.all([listRooms(), listBookings({ from, to: last }), listBlocks(from, last)]);
   const active = bookings.filter((b) => holdsRoom(b.status));
   const conflicts = findConflictingIds(
     active.map((b) => ({ id: b.id, roomId: b.room_id, checkIn: b.check_in, checkOut: b.check_out, holdsRoom: true })),
@@ -53,7 +53,7 @@ export default async function TimelinePage({ searchParams }: { searchParams: SP 
         <Link href={`/bookings/timeline?from=${addDays(from, DAYS)}`} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">Sau ▶</Link>
       </div>
       <p className="text-sm text-slate-600">
-        Ô màu = phòng có khách trong đêm đó. Bấm ô màu để xem booking, bấm ô trống để tạo booking mới. “↗” = ngày khách trả phòng. Viền đỏ = trùng lịch.
+        Ô màu = phòng có khách trong đêm đó. Bấm ô màu để xem booking, bấm ô trống để tạo booking mới. “↗” = ngày khách trả phòng. Viền đỏ = trùng lịch. “⛔” = chủ nhà chặn lịch trên Airbnb.
       </p>
 
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
@@ -77,6 +77,7 @@ export default async function TimelinePage({ searchParams }: { searchParams: SP 
                 </tr>
                 {g.rooms.map((r) => {
                   const mine = active.filter((b) => b.room_id === r.id);
+                  const myBlocks = blocks.filter((k) => k.roomId === r.id);
                   return (
                     <tr key={r.id} className="border-t border-slate-100">
                       <th className="sticky left-0 z-10 whitespace-nowrap bg-white px-3 py-1 text-left font-medium">{r.code}</th>
@@ -97,6 +98,13 @@ export default async function TimelinePage({ searchParams }: { searchParams: SP 
                               >
                                 {isStart ? (first.guest_name ?? "●").slice(0, 5) : ""}
                               </Link>
+                            </td>
+                          );
+                        }
+                        if (myBlocks.some((k) => k.startDate <= d && d < k.endDate)) {
+                          return (
+                            <td key={d} className="p-0.5">
+                              <span className={`${box} cursor-not-allowed rounded bg-slate-300 text-center text-slate-600`} title="Chủ nhà chặn lịch trên Airbnb">⛔</span>
                             </td>
                           );
                         }

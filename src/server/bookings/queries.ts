@@ -18,12 +18,14 @@ export const bookingRow = z.object({
   notes: z.string().nullable(),
   cancel_reason: z.string().nullable(),
   conflict_override_reason: z.string().nullable(),
+  external_ref: z.string().nullable(),
+  missing_count: z.number(),
   version: z.number(),
 });
 export type BookingRow = z.infer<typeof bookingRow>;
 
 const COLUMNS =
-  "id, room_id, source, status, check_in, check_out, check_in_time, check_out_time, actual_checkout_at, late_checkout_until, guest_name, guest_count, notes, cancel_reason, conflict_override_reason, version";
+  "id, room_id, source, status, check_in, check_out, check_in_time, check_out_time, actual_checkout_at, late_checkout_until, guest_name, guest_count, notes, cancel_reason, conflict_override_reason, external_ref, missing_count, version";
 
 const buildingEmbed = z.object({ code: z.string(), name: z.string(), sort_order: z.number() });
 const roomRow = z.object({
@@ -74,4 +76,19 @@ export async function getBooking(id: string): Promise<BookingRow | null> {
   const { data, error } = await supabase.from("bookings").select(COLUMNS).eq("id", id).maybeSingle();
   if (error) throw new Error("Không đọc được booking.");
   return data ? bookingRow.parse(data) : null;
+}
+
+export interface BlockRow {
+  roomId: string;
+  startDate: string;
+  endDate: string;
+}
+
+/** Khoảng chủ nhà chặn lịch trên Airbnb. Lỗi (vd chưa áp dụng migration) thì coi như không có để không làm hỏng trang. */
+export async function listBlocks(from: string, to: string): Promise<BlockRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("room_blocks").select("room_id, start_date, end_date").lte("start_date", to).gte("end_date", from).limit(2000);
+  if (error || !data) return [];
+  const parsed = z.array(z.object({ room_id: z.string(), start_date: z.string(), end_date: z.string() })).safeParse(data);
+  return parsed.success ? parsed.data.map((r) => ({ roomId: r.room_id, startDate: r.start_date, endDate: r.end_date })) : [];
 }

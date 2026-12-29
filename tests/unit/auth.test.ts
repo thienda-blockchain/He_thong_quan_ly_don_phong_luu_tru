@@ -13,6 +13,11 @@ describe("phân quyền theo đường dẫn", () => {
     expect(canAccessPath("receptionist", "/bookings/new")).toBe(true);
     expect(canAccessPath("cleaner", "/bookings")).toBe(false);
   });
+  it("chỉ admin vào trang cấu hình đồng bộ Airbnb", () => {
+    expect(canAccessPath("admin", "/feeds")).toBe(true);
+    expect(canAccessPath("receptionist", "/feeds")).toBe(false);
+    expect(canAccessPath("cleaner", "/feeds")).toBe(false);
+  });
   it("lễ tân vào dashboard nhưng không vào users", () => {
     expect(canAccessPath("receptionist", "/dashboard")).toBe(true);
     expect(canAccessPath("receptionist", "/users")).toBe(false);

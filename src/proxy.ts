@@ -13,6 +13,8 @@ function redirectWithCookies(request: NextRequest, to: string, from: NextRespons
 export async function proxy(request: NextRequest) {
   const { response, isAuthenticated } = await updateSession(request);
   const path = request.nextUrl.pathname;
+  // Route cron tự xác thực bằng CRON_SECRET (không dùng phiên đăng nhập).
+  if (path.startsWith("/api/cron/")) return NextResponse.next();
   if (!isAuthenticated && !PUBLIC_PATHS.has(path)) return redirectWithCookies(request, "/login", response);
   if (isAuthenticated && path === "/login") return redirectWithCookies(request, "/", response);
   return response;

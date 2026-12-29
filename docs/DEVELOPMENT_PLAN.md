@@ -25,6 +25,8 @@ Repo, CI, hai môi trường Supabase (staging/production), Auth, vai trò, RLS 
 CRUD booking nhập tay, phát hiện trùng nửa mở, hủy có lý do, timeline theo phòng, audit.
 **Hoàn thành khi:** bộ test trùng lịch (kể cả same-day turnover) xanh; nhập trùng bị chặn, Admin override có audit.
 
+**Tiến độ GĐ3 (2026-12-27):** ✅ bộ đọc iCal chặt chẽ + đối soát (nhận diện theo mã đặt chỗ, hủy sau 2 lần vắng liên tiếp) kiểm thử bằng lịch thật đã làm sạch · ✅ migration đồng bộ (bảng, bảo vệ liên kết bí mật, hàm áp dụng nguyên khối) · ✅ vòng lặp đầu-cuối TypeScript ↔ PostgreSQL · ✅ trang `/feeds`, banner cảnh báo, route cron có xác thực · ⏳ chưa thử với Airbnb thật; chưa bật đồng bộ định kỳ (cần triển khai lên địa chỉ công khai, xem `docs/SYNC.md`).
+
 **Tiến độ GĐ2 (2026-12-26):** ✅ migration `bookings` + các hàm (tạo/sửa/hủy/nhận phòng/trả phòng/trả muộn) có test DB, đã kiểm chứng bằng 5 lần cố ý làm hỏng · ✅ giao diện: danh sách + lọc, thêm, chi tiết + thao tác, lịch theo phòng 14 ngày (đã build và kiểm thử chuyển hướng; **chưa thử với Supabase thật**) · ⏳ cần: áp dụng migration lên Supabase, thử tay các màn hình.
 
 ### Giai đoạn 3 — Đồng bộ Airbnb (M)

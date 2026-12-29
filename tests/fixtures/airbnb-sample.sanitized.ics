@@ -1,0 +1,199 @@
+BEGIN:VCALENDAR
+PRODID:-//Airbnb Inc//Hosting Calendar 1.0//EN
+CALSCALE:GREGORIAN
+VERSION:2.0
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20281122
+DTEND;VALUE=DATE:20281127
+SUMMARY:Reserved
+UID:fixture-001-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0001\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20281127
+DTEND;VALUE=DATE:20281130
+SUMMARY:Reserved
+UID:fixture-002-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0002\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20281203
+DTEND;VALUE=DATE:20290103
+SUMMARY:Reserved
+UID:fixture-003-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0003\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290105
+DTEND;VALUE=DATE:20290108
+SUMMARY:Reserved
+UID:fixture-004-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0004\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290109
+DTEND;VALUE=DATE:20290111
+SUMMARY:Reserved
+UID:fixture-005-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0005\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290114
+DTEND;VALUE=DATE:20290117
+SUMMARY:Reserved
+UID:fixture-006-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0006\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290118
+DTEND;VALUE=DATE:20290121
+SUMMARY:Reserved
+UID:fixture-007-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0007\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290122
+DTEND;VALUE=DATE:20290205
+SUMMARY:Reserved
+UID:fixture-008-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0008\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290205
+DTEND;VALUE=DATE:20290207
+SUMMARY:Reserved
+UID:fixture-009-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0009\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290210
+DTEND;VALUE=DATE:20290214
+SUMMARY:Reserved
+UID:fixture-010-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0010\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290214
+DTEND;VALUE=DATE:20290217
+SUMMARY:Reserved
+UID:fixture-011-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0011\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290217
+DTEND;VALUE=DATE:20290220
+SUMMARY:Reserved
+UID:fixture-012-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0012\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290221
+DTEND;VALUE=DATE:20290228
+SUMMARY:Reserved
+UID:fixture-013-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0013\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290228
+DTEND;VALUE=DATE:20290305
+SUMMARY:Reserved
+UID:fixture-014-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0014\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290317
+DTEND;VALUE=DATE:20290321
+SUMMARY:Reserved
+UID:fixture-015-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0015\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290323
+DTEND;VALUE=DATE:20290326
+SUMMARY:Reserved
+UID:fixture-016-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0016\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290401
+DTEND;VALUE=DATE:20290412
+SUMMARY:Reserved
+UID:fixture-017-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0017\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290428
+DTEND;VALUE=DATE:20290502
+SUMMARY:Reserved
+UID:fixture-018-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0018\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290518
+DTEND;VALUE=DATE:20290521
+SUMMARY:Reserved
+UID:fixture-019-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0019\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20290624
+DTEND;VALUE=DATE:20290627
+SUMMARY:Reserved
+UID:fixture-020-res@airbnb.com
+DESCRIPTION:Reservation URL: https://www.airbnb.com/hosting/reservations/de
+ tails/HMTEST0020\nPhone Number (Last 4 Digits): 0000
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20281130
+DTEND;VALUE=DATE:20281203
+SUMMARY:Airbnb (Not available)
+UID:fixture-021-blk@airbnb.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20281127T000000Z
+DTSTART;VALUE=DATE:20291126
+DTEND;VALUE=DATE:20291127
+SUMMARY:Airbnb (Not available)
+UID:fixture-022-blk@airbnb.com
+END:VEVENT
+END:VCALENDAR

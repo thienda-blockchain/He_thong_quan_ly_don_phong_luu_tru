@@ -156,6 +156,9 @@ Cleaner đổi trạng thái **chỉ qua RPC** (`accept_job`, `reject_job`, `sta
 ### 5.4 Hàm/RPC booking (đã triển khai, GĐ2)
 Ghi booking **chỉ qua hàm** (SECURITY DEFINER, kiểm tra vai trò, khóa theo phòng, kiểm tra phiên bản); client chỉ có quyền SELECT trên `bookings`. Hàm: `create_booking`, `update_booking`, `cancel_booking`, `mark_booking_checked_in`, `mark_booking_checked_out`, `set_late_checkout`, `booking_conflicts`. Mã lỗi: `HK403` không có quyền · `HK404` không tìm thấy · `HK409` trùng lịch · `HK412` sai phiên bản (sửa đồng thời) · `HK422` dữ liệu/trạng thái không hợp lệ. Chỉ Quản trị viên ghi đè được trùng lịch và phải kèm lý do (lưu ở `conflict_override_reason`). Booking Airbnb không sửa tay phòng/ngày (do đồng bộ quản lý).
 
+### 5.4a Đồng bộ Airbnb (đã triển khai, GĐ3)
+Bảng `ical_feeds` (trạng thái từng phòng), `ical_feed_secrets` (liên kết bí mật, chỉ `service_role` đọc, **không** có trigger audit), `ical_sync_runs` (nhật ký), `room_blocks` (khoảng chủ nhà chặn); cột mới trên `bookings`: `feed_id, external_uid, external_ref (mã đặt chỗ), missing_since, missing_count, sync_cancelled`. Hàm: `save_ical_feed`/`set_ical_feed_active` (admin), `apply_ical_sync`/`record_ical_sync_failure` (chỉ `service_role`; áp dụng nguyên khối, sai phiên bản ⇒ hủy toàn bộ `HK412`). Chi tiết quy tắc: `docs/SYNC.md`.
+
 ### 5.4b Hàm/RPC dự kiến (các giai đoạn sau)
 `upsert_bookings_from_feed(feed_id, events)` · `generate_cleaning_jobs(from, to)` (idempotent) · `approve_plan_and_send(plan_id)` · `transition_job(job_id, action, expected_version, idempotency_key)` · `accept_job` / `reject_job` / `start_job` / `complete_job` · `mark_room_clean(room_id, note)` · `forecast_load(from, to)`.
 

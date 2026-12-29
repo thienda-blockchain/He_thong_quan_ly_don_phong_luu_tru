@@ -49,10 +49,17 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
         <div><dt className="text-slate-500">Nguồn</dt><dd className="font-medium">{SOURCE_LABEL[booking.source]}</dd></div>
         {booking.actual_checkout_at && <div><dt className="text-slate-500">Khách đã trả phòng lúc</dt><dd className="font-medium">{timeVi(booking.actual_checkout_at)}</dd></div>}
         {booking.late_checkout_until && <div><dt className="text-slate-500">Được trả muộn đến</dt><dd className="font-medium">{timeVi(booking.late_checkout_until)}</dd></div>}
+        {booking.external_ref && <div><dt className="text-slate-500">Mã đặt chỗ Airbnb</dt><dd className="font-medium">{booking.external_ref}</dd></div>}
         {booking.notes && <div className="sm:col-span-2"><dt className="text-slate-500">Ghi chú</dt><dd className="whitespace-pre-wrap">{booking.notes}</dd></div>}
         {booking.cancel_reason && <div className="sm:col-span-2"><dt className="text-slate-500">Lý do hủy</dt><dd>{booking.cancel_reason}</dd></div>}
         {booking.conflict_override_reason && <div className="sm:col-span-2"><dt className="text-red-700">⚠ Quản trị viên đã ghi đè trùng lịch, lý do</dt><dd>{booking.conflict_override_reason}</dd></div>}
       </dl>
+
+      {booking.source === "airbnb" && booking.missing_count > 0 && active && (
+        <p role="alert" className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          ⚠ Booking này không thấy trên lịch Airbnb ở {booking.missing_count} lần đồng bộ gần nhất. Nếu vắng thêm một lần nữa, hệ thống sẽ tự đánh dấu hủy. Hãy kiểm tra trên Airbnb.
+        </p>
+      )}
 
       {active ? (
         <section className="space-y-6">

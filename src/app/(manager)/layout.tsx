@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAccess } from "../../server/auth/session";
 import { canAccessPath } from "../../domain/auth/routing";
 import { signOut } from "../actions";
+import { SyncHealthBanner } from "../../components/sync/sync-health-banner";
 
 const ROLE_LABEL = { admin: "Quản trị viên", receptionist: "Lễ tân", cleaner: "Nhân viên vệ sinh" } as const;
 
@@ -10,6 +11,7 @@ export default async function ManagerLayout({ children }: { children: React.Reac
   const links = [
     { href: "/dashboard", label: "Dashboard" },
     { href: "/bookings", label: "Booking" },
+    { href: "/feeds", label: "Đồng bộ Airbnb" },
     { href: "/users", label: "Người dùng" },
   ].filter((l) => canAccessPath(me.role, l.href));
 
@@ -34,7 +36,10 @@ export default async function ManagerLayout({ children }: { children: React.Reac
           </form>
         </div>
       </header>
-      <main className="pt-6">{children}</main>
+      <main className="pt-6">
+        <SyncHealthBanner isAdmin={me.role === "admin"} />
+        {children}
+      </main>
     </div>
   );
 }

@@ -32,6 +32,7 @@ Chính xác nghiệp vụ > ổn định > khả năng mở rộng > tốc độ
 11. Job CHECKOUT có `earliest_start_at` (khách chưa trả phòng ⇒ từ 11:00; đã trả ⇒ từ giờ thực, không sớm hơn 10:30); job có check-in cùng ngày phải xong trước 14:00.
 12. Casual không có tài khoản; job do casual làm không đi qua push/assignment, quản lý xác nhận thay mặt (có audit, gắn nhãn).
 13. Booking chỉ được ghi qua các hàm RPC (`create_booking`, `update_booking`, `cancel_booking`, …), không `INSERT/UPDATE` trực tiếp; trùng lịch dùng khoảng nửa mở và chỉ Admin được ghi đè (kèm lý do). Mã lỗi `HK4xx` được ánh xạ sang tiếng Việt ở `src/domain/booking-errors.ts`.
+14. Liên kết iCal Airbnb là bí mật: chỉ nằm ở `ical_feed_secrets`, không trả về client, không ghi log/audit, không đưa vào thông báo lỗi. Khi đồng bộ lỗi hoặc dữ liệu bất thường ⇒ không đổi gì; chỉ hủy booking sau ≥ 2 lần đồng bộ thành công liên tiếp mà vắng mặt; không bao giờ hủy booking đã kết thúc hay đang ở. Không lưu mô tả/điện thoại khách từ Airbnb. Dữ liệu kiểm thử iCal phải là bản đã làm sạch (repo công khai).
 
 ## Quy ước kỹ thuật
 
