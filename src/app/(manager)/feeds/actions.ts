@@ -9,6 +9,7 @@ import { requireAccess } from "../../../server/auth/session";
 import { fetchFeed } from "../../../server/ical/fetch-feed";
 import { createSupabaseSyncStore } from "../../../server/ical/supabase-store";
 import { syncFeed, type SyncOutcome } from "../../../server/ical/sync";
+import { refreshJobsAfterChange } from "../../../server/cleaning/refresh";
 
 export type ActionState = { ok?: boolean; error?: string; message?: string };
 
@@ -47,6 +48,7 @@ export async function saveFeedAction(_prev: ActionState, fd: FormData): Promise<
   revalidatePath("/feeds");
   try {
     const outcome = await runSync(String(data));
+    if (outcome.status === "ok") await refreshJobsAfterChange();
     revalidatePath("/bookings");
     const r = describeOutcome(outcome);
     return r.ok ? { ok: true, message: `Đã lưu liên kết. ${r.message}` } : { error: `Đã lưu liên kết. ${r.error}` };
@@ -61,6 +63,7 @@ export async function syncNowAction(_prev: ActionState, fd: FormData): Promise<A
   if (!id.success) return { error: "Liên kết không hợp lệ." };
   try {
     const outcome = await runSync(id.data);
+    if (outcome.status === "ok") await refreshJobsAfterChange();
     revalidatePath("/feeds");
     revalidatePath("/bookings");
     return describeOutcome(outcome);

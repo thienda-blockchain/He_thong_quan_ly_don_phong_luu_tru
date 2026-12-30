@@ -11,6 +11,8 @@ export default async function ManagerLayout({ children }: { children: React.Reac
   const links = [
     { href: "/dashboard", label: "Dashboard" },
     { href: "/bookings", label: "Booking" },
+    { href: "/rooms", label: "Phòng" },
+    { href: "/jobs", label: "Lịch dọn" },
     { href: "/feeds", label: "Đồng bộ Airbnb" },
     { href: "/users", label: "Người dùng" },
   ].filter((l) => canAccessPath(me.role, l.href));

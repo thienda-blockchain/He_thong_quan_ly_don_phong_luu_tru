@@ -27,5 +27,8 @@
     $$);
     ```
 
+## Tính lại lịch dọn
+Sau mỗi lần đồng bộ thành công, lịch dọn được tính lại (nút bấm, và `POST /api/cron/ical-sync`). Route riêng `POST /api/cron/generate-jobs` (cùng `CRON_SECRET`) chỉ tính lại lịch dọn, nên lập lịch chạy thêm mỗi ngày trước giờ chuẩn bị lịch (mặc định 18:00 giờ VN = 11:00 UTC). Xem `docs/JOBS.md`.
+
 ## Lấy liên kết trên Airbnb
 Lịch của phòng → Availability → Connect calendars → Export calendar → sao chép liên kết. **Liên kết là bí mật** (ai có nó cũng xem được lịch): chỉ dán vào trang `/feeds`, không gửi qua chat hay email.

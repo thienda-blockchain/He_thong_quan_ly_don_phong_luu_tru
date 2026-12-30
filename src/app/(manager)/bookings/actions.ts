@@ -13,6 +13,7 @@ import {
 import { businessInstant } from "../../../domain/time";
 import { createClient } from "../../../lib/supabase/server";
 import { requireAccess } from "../../../server/auth/session";
+import { refreshJobsAfterChange } from "../../../server/cleaning/refresh";
 
 export type ActionState = { ok?: boolean; error?: string; message?: string };
 
@@ -29,9 +30,12 @@ async function callRpc(name: string, args: Record<string, unknown>) {
   return { data } as const;
 }
 
-function done(id: string, message: string): ActionState {
+async function done(id: string, message: string): Promise<ActionState> {
+  await refreshJobsAfterChange(); // lịch dọn luôn khớp với booking (BR-17, BR-18); lỗi ở đây không làm hỏng thao tác chính
   revalidatePath("/bookings");
   revalidatePath(`/bookings/${id}`);
+  revalidatePath("/jobs");
+  revalidatePath("/rooms");
   return { ok: true, message };
 }
 
@@ -51,7 +55,9 @@ export async function createBookingAction(_prev: ActionState, fd: FormData): Pro
   });
   if ("error" in res) return { error: res.error };
   const id = (res.data as { id?: string } | null)?.id;
+  await refreshJobsAfterChange();
   revalidatePath("/bookings");
+  revalidatePath("/jobs");
   redirect(id ? `/bookings/${id}` : "/bookings");
 }
 
@@ -71,7 +77,7 @@ export async function updateBookingAction(_prev: ActionState, fd: FormData): Pro
     p_check_in_time: v.checkInTime, p_check_out_time: v.checkOutTime, p_override_reason: v.overrideReason,
   });
   if ("error" in res) return { error: res.error };
-  return done(v.id, "Đã lưu thay đổi.");
+  return await done(v.id, "Đã lưu thay đổi.");
 }
 
 export async function cancelBookingAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
@@ -81,7 +87,7 @@ export async function cancelBookingAction(_prev: ActionState, fd: FormData): Pro
   const v = parsed.data;
   const res = await callRpc("cancel_booking", { p_id: v.id, p_expected_version: v.expectedVersion, p_reason: v.reason });
   if ("error" in res) return { error: res.error };
-  return done(v.id, "Đã hủy booking.");
+  return await done(v.id, "Đã hủy booking.");
 }
 
 export async function checkInAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
@@ -91,7 +97,7 @@ export async function checkInAction(_prev: ActionState, fd: FormData): Promise<A
   const v = parsed.data;
   const res = await callRpc("mark_booking_checked_in", { p_id: v.id, p_expected_version: v.expectedVersion });
   if ("error" in res) return { error: res.error };
-  return done(v.id, "Đã đánh dấu khách nhận phòng.");
+  return await done(v.id, "Đã đánh dấu khách nhận phòng.");
 }
 
 /** "Khách đã trả phòng": lưu giờ thực (giờ hiện tại) để job dọn biết có thể bắt đầu. */
@@ -104,7 +110,7 @@ export async function checkOutAction(_prev: ActionState, fd: FormData): Promise<
     p_id: v.id, p_expected_version: v.expectedVersion, p_at: new Date().toISOString(),
   });
   if ("error" in res) return { error: res.error };
-  return done(v.id, "Đã ghi nhận khách trả phòng.");
+  return await done(v.id, "Đã ghi nhận khách trả phòng.");
 }
 
 export async function lateCheckoutAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
@@ -117,5 +123,5 @@ export async function lateCheckoutAction(_prev: ActionState, fd: FormData): Prom
   const until = v.time ? businessInstant(v.checkOutDate, v.time).toISOString() : null;
   const res = await callRpc("set_late_checkout", { p_id: v.id, p_expected_version: v.expectedVersion, p_until: until });
   if ("error" in res) return { error: res.error };
-  return done(v.id, until ? `Đã cho trả muộn đến ${v.time}.` : "Đã xóa giờ trả muộn.");
+  return await done(v.id, until ? `Đã cho trả muộn đến ${v.time}.` : "Đã xóa giờ trả muộn.");
 }

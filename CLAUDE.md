@@ -33,6 +33,7 @@ Chính xác nghiệp vụ > ổn định > khả năng mở rộng > tốc độ
 12. Casual không có tài khoản; job do casual làm không đi qua push/assignment, quản lý xác nhận thay mặt (có audit, gắn nhãn).
 13. Booking chỉ được ghi qua các hàm RPC (`create_booking`, `update_booking`, `cancel_booking`, …), không `INSERT/UPDATE` trực tiếp; trùng lịch dùng khoảng nửa mở và chỉ Admin được ghi đè (kèm lý do). Mã lỗi `HK4xx` được ánh xạ sang tiếng Việt ở `src/domain/booking-errors.ts`.
 14. Liên kết iCal Airbnb là bí mật: chỉ nằm ở `ical_feed_secrets`, không trả về client, không ghi log/audit, không đưa vào thông báo lỗi. Khi đồng bộ lỗi hoặc dữ liệu bất thường ⇒ không đổi gì; chỉ hủy booking sau ≥ 2 lần đồng bộ thành công liên tiếp mà vắng mặt; không bao giờ hủy booking đã kết thúc hay đang ở. Không lưu mô tả/điện thoại khách từ Airbnb. Dữ liệu kiểm thử iCal phải là bản đã làm sạch (repo công khai).
+15. Việc dọn do hàm thuần `generateJobs` tính và `apply_job_plan` áp dụng; không `INSERT/UPDATE` trực tiếp `cleaning_jobs`. Mỗi việc có `dedupe_key` (chống trùng ở database). Việc quản lý đã hủy tay (`cancelled_by_user`) không được tạo lại; việc đã giao chỉ cảnh báo, không tự hủy/dời; việc tạo tay không bị hệ thống đụng tới. "Sạch" chỉ suy ra từ `room_cleaning_log` (bất biến); phòng chưa có bản ghi dọn là "chưa rõ", không bao giờ coi là sạch. Hệ thống không tự giao việc.
 
 ## Quy ước kỹ thuật
 

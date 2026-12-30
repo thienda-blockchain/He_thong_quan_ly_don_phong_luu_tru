@@ -159,6 +159,9 @@ Ghi booking **chỉ qua hàm** (SECURITY DEFINER, kiểm tra vai trò, khóa the
 ### 5.4a Đồng bộ Airbnb (đã triển khai, GĐ3)
 Bảng `ical_feeds` (trạng thái từng phòng), `ical_feed_secrets` (liên kết bí mật, chỉ `service_role` đọc, **không** có trigger audit), `ical_sync_runs` (nhật ký), `room_blocks` (khoảng chủ nhà chặn); cột mới trên `bookings`: `feed_id, external_uid, external_ref (mã đặt chỗ), missing_since, missing_count, sync_cancelled`. Hàm: `save_ical_feed`/`set_ical_feed_active` (admin), `apply_ical_sync`/`record_ical_sync_failure` (chỉ `service_role`; áp dụng nguyên khối, sai phiên bản ⇒ hủy toàn bộ `HK412`). Chi tiết quy tắc: `docs/SYNC.md`.
 
+### 5.4c Việc dọn (đã triển khai, GĐ4)
+Bảng `cleaning_jobs` (khóa chống trùng `dedupe_key`, chỉ mục duy nhất cho việc chưa hủy; cờ `cancelled_by_user` để hệ thống không tạo lại việc người dùng đã hủy), `job_events` và `room_cleaning_log` (cả hai **chỉ thêm**, trigger chặn sửa/xóa kể cả quyền cao). View `v_room_status` (security_invoker, chỉ admin/lễ tân thấy dòng) cho occupancy và cleaning status tách biệt. Hàm: `apply_job_plan` (admin/lễ tân hoặc máy chủ; nguyên khối, sai phiên bản ⇒ hủy toàn bộ `HK412`), `create_manual_job`, `cancel_job`, `complete_job`, `mark_room_clean`. Chi tiết quy tắc: `docs/JOBS.md`.
+
 ### 5.4b Hàm/RPC dự kiến (các giai đoạn sau)
 `upsert_bookings_from_feed(feed_id, events)` · `generate_cleaning_jobs(from, to)` (idempotent) · `approve_plan_and_send(plan_id)` · `transition_job(job_id, action, expected_version, idempotency_key)` · `accept_job` / `reject_job` / `start_job` / `complete_job` · `mark_room_clean(room_id, note)` · `forecast_load(from, to)`.
 
